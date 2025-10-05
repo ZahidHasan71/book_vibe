@@ -6,19 +6,27 @@ const Book = ({ singleBook }) => {
 
     // const data = use(booksPromise)
     // console.log(data)
-    const { bookName, category, image, author, rating } = singleBook;
+    const { bookName, category, image, author, rating, tags, totalPages, publisher
+    } = singleBook;
     console.log(singleBook)
     return (
         <div>
-            <div className="card bg-base-100 w-96 shadow-sm">
-                <figure className="px-5 py-10 bg-gray-100">
-                    <img className='h-62 w-52 '
-                        src={image}
-                        alt="Shoes" />
-                </figure>
+            <div className="card bg-base-100 w-96 shadow-sm p-4 ">
+                <div className="bg-gray-100 p-3 rounded-lg">
+                    <figure className="px-5 py-10 ">
+                        <img className='h-62 w-52 '
+                            src={image}
+                            alt="Shoes" />
+                    </figure>
+                </div>
                 <div className="card-body">
-                    <h2 className="card-title">{bookName}</h2>
-                    <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
+                    <div className="flex gap-15 justify-center ">
+                        {
+                            tags.map(tag => <div className="bg-green-100 text-green-600 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">{tag}</div>)
+                        }
+                    </div>
+                    <h2 className="card-title">{bookName} <button className='badge badge-secondary'>{totalPages}</button></h2>
+                    <p>Published by: {publisher}</p>
                     <hr className='my-3 border-dashed border-gray-300' />
                     <div className="card-actions justify-between">
                         <h5 className="">{category}</h5>
