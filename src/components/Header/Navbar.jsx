@@ -1,9 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const Navbar = () => {
     const links = <>
-        <li><a href="">Home</a></li>
-        <li><a href="">About</a></li>
+        <Link to='/'><li className='mr-4 font-semibold'>Home</li></Link>
+        <Link to='/about'><li className=' font-semibold'>About</li></Link>
     </>
     return (
         <div>
